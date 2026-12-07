@@ -22,14 +22,11 @@ dist-no-debug: package3 $(CURRENT_DIRECTORY)/$(ATMOSPHERE_OUT_DIR)
 	rm -rf $(DIST_DIR)
 	mkdir $(DIST_DIR)
 	mkdir $(DIST_DIR)/atmosphere
-	mkdir $(DIST_DIR)/switch
 	mkdir -p $(DIST_DIR)/atmosphere/config
 	mkdir -p $(DIST_DIR)/atmosphere/contents
 	mkdir -p $(DIST_DIR)/atmosphere/exefs_patches
 	mkdir -p $(DIST_DIR)/atmosphere/hosts
 	mkdir -p $(DIST_DIR)/bootloader/payloads
-	mkdir -p $(DIST_DIR)/switch/Daybreak
-	mkdir -p $(DIST_DIR)/switch/Reboot2payload
 	cp fusee/$(ATMOSPHERE_BOOT_OUT_DIR)/package3 $(DIST_DIR)/atmosphere/package3
 	cp config_templates/stratosphere.ini $(DIST_DIR)/atmosphere/config/stratosphere.ini
 	cp config_templates/override_config.ini $(DIST_DIR)/atmosphere/config/override_config.ini
@@ -68,11 +65,9 @@ dist-no-debug: package3 $(CURRENT_DIRECTORY)/$(ATMOSPHERE_OUT_DIR)
 	cp stratosphere/memlet/$(ATMOSPHERE_OUT_DIR)/memlet.nsp $(DIST_DIR)/stratosphere_romfs/atmosphere/contents/0100000000000421/exefs.nsp
 	@PATH="$(DEVKITPRO)/tools/bin:$$PATH" build_romfs $(DIST_DIR)/stratosphere_romfs $(DIST_DIR)/atmosphere/stratosphere.romfs
 	rm -r $(DIST_DIR)/stratosphere_romfs
-	cp troposphere/daybreak/daybreak.nro $(DIST_DIR)/switch/Daybreak/daybreak.nro
-	cp troposphere/reboot_to_payload/reboot_to_payload.nro $(DIST_DIR)/switch/Reboot2payload/reboot_to_payload.nro
 	cp fusee/$(ATMOSPHERE_BOOT_OUT_DIR)/fusee.bin $(DIST_DIR)/bootloader/payloads/fusee.bin
 
-package3: emummc fusee stratosphere mesosphere exosphere troposphere
+package3: emummc fusee stratosphere mesosphere exosphere
 	$(SILENTCMD)$(PYTHON) fusee/build_package3.py $(CURRENT_DIRECTORY) $(ATMOSPHERE_OUT_DIR) $(ATMOSPHERE_BOOT_OUT_DIR) $(ATMOSPHERE_GIT_HASH) $(ATMOSPHERE_MAJOR_VERSION) $(ATMOSPHERE_MINOR_VERSION) $(ATMOSPHERE_MICRO_VERSION) 0 $(ATMOSPHERE_SUPPORTED_HOS_MAJOR_VERSION) $(ATMOSPHERE_SUPPORTED_HOS_MINOR_VERSION) $(ATMOSPHERE_SUPPORTED_HOS_MICRO_VERSION) 0
 	@echo "Built package3!"
 
@@ -126,4 +121,4 @@ clean:
 $(CURRENT_DIRECTORY)/$(ATMOSPHERE_OUT_DIR) $(CURRENT_DIRECTORY)/$(ATMOSPHERE_BUILD_DIR):
 	@[ -d $@ ] || mkdir -p $@
 
-.PHONY: dist dist-no-debug clean package3 emummc fusee stratosphere mesosphere exosphere troposphere
+.PHONY: dist dist-no-debug clean package3 emummc fusee stratosphere mesosphere exosphere
